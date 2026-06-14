@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Pinch to Zoom for YouTube",
+  "version": "1.0.0",
+  "description": "iPad-style pinch to zoom on YouTube videos. Zoom into lectures, tutorials, sports replays — any detail in a video. Works with trackpad and touchscreen.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pinch to Zoom for YouTube"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

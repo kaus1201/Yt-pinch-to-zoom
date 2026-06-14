@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 280px;
+      background: #0f0f0f;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .header-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .header-icon img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .header-text h1 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .header-text span {
+      font-size: 11px;
+      color: #888;
+      font-weight: 400;
+    }
+
+    /* ─── Status ─── */
+    .status {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px #22c55e88;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .status-text {
+      font-size: 11px;
+      color: #ccc;
+      line-height: 1.4;
+    }
+
+    /* ─── Section ─── */
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 8px;
+      margin-top: 14px;
+    }
+
+    /* ─── Tips ─── */
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .tip:last-child { border-bottom: none; }
+
+    .tip-key {
+      background: #1f1f1f;
+      border: 1px solid #333;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: #e0e0e0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.6;
+    }
+
+    .tip-desc {
+      font-size: 11px;
+      color: #aaa;
+      line-height: 1.5;
+      padding-top: 1px;
+    }
+
+    /* ─── Settings ─── */
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .setting:last-child { border-bottom: none; }
+
+    .setting-label {
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    .setting-value {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select, input[type="range"] {
+      background: #1f1f1f;
+      border: 1px solid #333;
+      border-radius: 6px;
+      color: #eee;
+      font-size: 11px;
+      padding: 3px 6px;
+      outline: none;
+    }
+
+    select:hover, input[type="range"]:hover {
+      border-color: #555;
+    }
+
+    input[type="range"] {
+      width: 80px;
+      accent-color: #ff0000;
+    }
+
+    /* ─── Toggle ─── */
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #333;
+      border-radius: 20px;
+      transition: 0.2s;
+    }
+
+    .toggle-slider:before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 2px;
+      bottom: 2px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: #ff0000;
+    }
+
+    .toggle input:checked + .toggle-slider:before {
+      transform: translateX(16px);
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-btn {
+      background: #1f1f1f;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #ccc;
+      font-size: 11px;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-btn:hover {
+      background: #2a2a2a;
+      border-color: #555;
+      color: #fff;
+    }
+
+    .footer-btn.primary {
+      background: rgba(255, 0, 0, 0.15);
+      border-color: rgba(255, 0, 0, 0.3);
+      color: #ff6666;
+    }
+
+    .footer-btn.primary:hover {
+      background: rgba(255, 0, 0, 0.25);
+    }
+
+    .version {
+      text-align: center;
+      font-size: 9px;
+      color: #333;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">
+      <img src="icons/icon128.png" alt="Pinch to Zoom">
+    </div>
+    <div class="header-text">
+      <h1>Pinch to Zoom</h1>
+      <span>for YouTube</span>
+    </div>
+  </div>
+
+  <div class="status">
+    <div class="status-dot"></div>
+    <div class="status-text">Active — open any YouTube video to use</div>
+  </div>
+
+  <div class="section-title">How to use</div>
+  <div class="tip">
+    <span class="tip-key">Pinch</span>
+    <span class="tip-desc">Two-finger pinch on trackpad to zoom in & out</span>
+  </div>
+  <div class="tip">
+    <span class="tip-key">Drag</span>
+    <span class="tip-desc">Click and drag to pan around when zoomed</span>
+  </div>
+  <div class="tip">
+    <span class="tip-key">2×tap</span>
+    <span class="tip-desc">Double-click on video to reset zoom</span>
+  </div>
+  <div class="tip">
+    <span class="tip-key">Esc</span>
+    <span class="tip-desc">Press Escape to reset zoom</span>
+  </div>
+
+  <div class="section-title">Settings</div>
+
+  <div class="setting">
+    <span class="setting-label">Zoom speed</span>
+    <div class="setting-value">
+      <input type="range" id="sensitivity" min="2" max="12" value="6" step="1">
+    </div>
+  </div>
+
+  <div class="setting">
+    <span class="setting-label">Max zoom</span>
+    <div class="setting-value">
+      <select id="maxZoom">
+        <option value="3">3×</option>
+        <option value="5" selected>5×</option>
+        <option value="8">8×</option>
+        <option value="10">10×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="setting">
+    <span class="setting-label">Show hints</span>
+    <div class="setting-value">
+      <label class="toggle">
+        <input type="checkbox" id="showHints" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a class="footer-btn" href="https://chromewebstore.google.com" target="_blank">⭐ Rate</a>
+    <a class="footer-btn primary" href="https://buymeacoffee.com" target="_blank">☕ Support</a>
+  </div>
+
+  <div class="version" id="version">v1.0.0</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
